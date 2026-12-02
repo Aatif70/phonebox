@@ -2,7 +2,7 @@
 // they import what they need from here, so this module must not run code that needs them while it loads
 // (the start section at the end runs after every module has loaded).
 import { designGrid, gridForViewport, hasUprightLayout, landscapePlace, placeWidget, portraitLayout, uprightPlace, UPRIGHT_COLS, UPRIGHT_ROWS, widgetsOnGrid } from './grid.js';
-import { W } from './registry.js';
+import { W, HOOKS } from './registry.js';
 import './appearance.js';
 import { batteryReminder } from './battery-reminder.js';
 import { cached } from './widgets/helpers.js';
@@ -21,6 +21,7 @@ import './widgets/spectrum.js';
 import './widgets/steam-library.js';
 import './widgets/lyrics.js';
 import './widgets/prayer-times.js';
+import './widgets/depth-pages.js';
 import './widgets/slack.js';
 
 // PhoneBox desk panel. Pages are grids of widgets, designed in the agent's settings page.
@@ -1857,7 +1858,8 @@ function pageLayout(page, viewport, designed) {
 
 export function buildLayout() {
   const enabled = (cfg.pages || []).filter((p) => p.enabled !== false && Array.isArray(p.widgets));
-  const next = enabled.length ? enabled : FALLBACK_PAGES;
+  const base = enabled.length ? enabled : FALLBACK_PAGES;
+  const next = HOOKS.pages ? HOOKS.pages(base) : base; // the Depth look leads with its own pages (widgets/depth-pages.js)
   const viewport = gridForViewport(window.innerWidth, window.innerHeight, gridOptions());
   const portrait = viewport.portrait;
   const designed = designGrid(window.innerWidth, window.innerHeight, gridOptions());
@@ -2271,6 +2273,7 @@ export function gotoProcesses(sortTarget = 'cpu') {
 }
 
 export const resolvePage = (ref) => {
+  if (typeof ref === 'string' && HOOKS.alias?.[ref.toLowerCase()]) ref = HOOKS.alias[ref.toLowerCase()];
   const n = typeof ref === 'number' ? ref - 1 : /^\d+$/.test(String(ref)) ? +ref - 1 : pages.findIndex((p) => p.id === ref || p.title.toLowerCase() === String(ref).toLowerCase());
   return n >= 0 && n < pages.length ? n : -1;
 };

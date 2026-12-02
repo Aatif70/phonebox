@@ -921,6 +921,20 @@ class MainActivity : Activity(), SensorEventListener {
 
     private fun loadPanel() = web.loadUrl("$PANEL_ORIGIN/assets/www/index.html")
 
+    /** Whether the phone is in dark mode: the Depth look's Default theme follows it (www/depth.js). */
+    private fun isNight(c: Configuration = resources.configuration) =
+        (c.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+    private fun pushNight(view: WebView, c: Configuration = resources.configuration) =
+        view.evaluateJavascript("window.__pbNight&&window.__pbNight(${isNight(c)})", null)
+
+    // uiMode is in the activity's configChanges, so switching the phone to or from dark mode lands here instead of
+    // restarting the activity: tell the panel, which swaps Depth's light and dark colours in place
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (::web.isInitialized) pushNight(web, newConfig)
+    }
+
     // The panel used to be served from https://$ASSET_HOST. Its localStorage (the settings kept for an offline start,
     // counters, timers, checklists) belongs to that origin, so it is copied over once, before the panel first starts on
     // http: read on an empty page of the old origin, written on one of the new, keeping anything already there. After a
@@ -965,8 +979,9 @@ class MainActivity : Activity(), SensorEventListener {
     }
 
     private fun giveKey(view: WebView, url: String?) {
-        if (!documentStartKey && url?.startsWith("$PANEL_ORIGIN/") == true)
-            view.evaluateJavascript(panelBootstrap(), null)
+        if (url?.startsWith("$PANEL_ORIGIN/") != true) return
+        if (!documentStartKey) view.evaluateJavascript(panelBootstrap(), null)
+        pushNight(view)
     }
 
     /**
@@ -986,6 +1001,27 @@ class MainActivity : Activity(), SensorEventListener {
 
     inner class Bridge {
         private fun ok(key: String) = key == bridgeKey
+
+        /** Whether the phone is in dark mode (the Depth look's Default theme follows it). */
+        @JavascriptInterface
+        fun nightMode(key: String): Boolean = ok(key) && isNight()
+
+        /**
+         * Asks for a 60 Hz screen while the panel animates, and gives it back after. Adaptive screens (a Galaxy S24 drops
+         * to 24 Hz when it thinks nothing moves) would otherwise step a gliding chart 24 times a second.
+         */
+        @JavascriptInterface
+        fun smoothMotion(key: String, on: Boolean) {
+            if (!ok(key)) return
+            runOnUiThread {
+                val lp = window.attributes
+                val want = if (on) 60f else 0f
+                if (lp.preferredRefreshRate != want) {
+                    lp.preferredRefreshRate = want
+                    window.attributes = lp
+                }
+            }
+        }
 
         /** The phone's-music calls do nothing while its switch is off, keyed or not. */
         private fun phoneMediaOn() = BridgePrefs.phoneMediaEnabled(applicationContext)
