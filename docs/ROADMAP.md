@@ -206,7 +206,7 @@ people who proposed or prototyped something are credited in the [changelog](../C
 - **Bambu Lab printers** ([#1064](https://github.com/ersinkoc/phonebox/issues/1064)): a read-only widget for up to
   four printers on the local network (their own MQTT over TLS with the LAN access code, only the report topic and
   `pushall`): state, progress, time left, finish time, layer and temperatures. Off by default, connected only while a
-  widget is shown, the certificate pinned on first use (a change is an error, never a silent re-pin), and the phone
+  widget is shown or a Test runs in Settings, the certificate pinned on first use (a change is an error, never a silent re-pin), and the phone
   never gets an address, serial or code.
 
 ## Open for a contributor
