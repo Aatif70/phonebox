@@ -209,7 +209,6 @@ people who proposed or prototyped something are credited in the [changelog](../C
   widget is shown, the certificate pinned on first use (a change is an error, never a silent re-pin), and the phone
   never gets an address, serial or code.
 
-
 ## Open for a contributor
 
 Agreed in principle, not being built in-house. Say so on the issue before starting.
