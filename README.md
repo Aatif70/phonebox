@@ -1,3 +1,11 @@
+> [!NOTE]
+> **This is an unofficial fork of [PhoneBox](https://github.com/ersinkoc/phonebox) by [Ersin Koç](https://github.com/ersinkoc), with a redesigned phone panel called Depth.** Everything else is PhoneBox as Ersin built it. For the official app, releases and support, go to [ersinkoc/phonebox](https://github.com/ersinkoc/phonebox).
+>
+> **Depth** turns the panel's cards into frosted glass over a softly lit background that takes its colour from the album that's playing. It uses bundled Inter type and, on the Default theme, follows the phone's light or dark mode. The grid, widgets and everything the app does are unchanged. It's a work in progress, and I'm proposing it to the original project as an optional theme.
+>
+> - **See it in a browser:** run `python tools/demo-server.py` and open http://127.0.0.1:8790/panel/?depth=dark (or `?depth=light`).
+> - **On a phone:** build the app from this branch (`cd android && ./gradlew assembleDebug`) and use it with the official PhoneBox agent on your computer, which this fork doesn't change. The build is signed with a different key from the official app, so uninstall that first.
+
 <p align="center"><img src="agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox icon"></p>
 
 <h1 align="center">PhoneBox</h1>
