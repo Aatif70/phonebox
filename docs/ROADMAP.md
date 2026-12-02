@@ -203,11 +203,11 @@ people who proposed or prototyped something are credited in the [changelog](../C
   what an add-on can use today (push API, Pushed value and Custom HTML widgets, `PUT /api/settings`, MQTT), one checked
   example, and what a README listing needs (license, platforms, what leaves the PC, settings it changes, removal
   steps). A list of add-ons inside Settings waits for the plugin work in #40.
-- **Bambu Lab printers** ([#1064](https://github.com/ersinkoc/phonebox/issues/1064)): a read-only widget for up to
-  four printers on the local network (their own MQTT over TLS with the LAN access code, only the report topic and
-  `pushall`): state, progress, time left, finish time, layer and temperatures. Off by default, connected only while a
-  widget is shown or a Test runs in Settings, the certificate pinned on first use (a change is an error, never a silent re-pin), and the phone
-  never gets an address, serial or code.
+- **Bambu Lab printers** ([#1064](https://github.com/ersinkoc/phonebox/issues/1064)): a read-only widget for up to four
+  printers on the local network (their own MQTT over TLS with the LAN access code, only the report topic and `pushall`):
+  state, progress, time left, finish time, layer and temperatures. Off by default, connected only while a widget is
+  shown or a Test runs in Settings, the certificate pinned on first use (a change is an error, never a silent re-pin),
+  and the phone never gets an address, serial or code.
 
 ## Open for a contributor
 
