@@ -213,7 +213,6 @@ people who proposed or prototyped something are credited in the [changelog](../C
   only while shown (at most every 5 minutes), the key read only from `OPENCODE_API_KEY`, `opencode.json` or `auth.json`
   (no SQLite), never logged or sent to the phone. Zen, a balance with no limit, stays out.
 
-
 ## Open for a contributor
 
 Agreed in principle, not being built in-house. Say so on the issue before starting.
