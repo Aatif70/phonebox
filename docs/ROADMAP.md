@@ -208,6 +208,11 @@ people who proposed or prototyped something are credited in the [changelog](../C
   state, progress, time left, finish time, layer and temperatures. Off by default, connected only while a widget is
   shown or a Test runs in Settings, the certificate pinned on first use (a change is an error, never a silent re-pin),
   and the phone never gets an address, serial or code.
+- **OpenCode Go plan quota** ([#1066](https://github.com/ersinkoc/phonebox/issues/1066)): a card with the paid Go plan's
+  5-hour, weekly and monthly windows from OpenCode's usage endpoint, on the Grok card's rails: off by default, asked
+  only while shown (at most every 5 minutes), the key read only from `OPENCODE_API_KEY`, `opencode.json` or `auth.json`
+  (no SQLite), never logged or sent to the phone. Zen, a balance with no limit, stays out.
+
 
 ## Open for a contributor
 
