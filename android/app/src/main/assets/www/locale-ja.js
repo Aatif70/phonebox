@@ -594,6 +594,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.theme.instrument": "計器",
       "s.display.theme.terminal": "ターミナル",
       "s.display.theme.neumorphism": "ニューモーフィズム",
+      "s.display.theme.depth": "奥行き",
       "s.display.accent": "アクセントカラー",
       "s.display.artTint": "背景をアルバムのアートワークで彩色",
       "s.display.orientation": "方位",

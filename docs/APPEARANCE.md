@@ -117,6 +117,39 @@ page. With **e-ink** on, every shadow is replaced by a plain border.
 
 The screenshots use the web demo's sample data.
 
+## Depth theme
+
+**Settings › Display › Theme › Depth** turns the panel into frosted layers floating over a softly lit room. The room is
+near black (`#0c0e11`), lit by the accent colour or, with **Tint the background with the album art** on, by the album
+that is playing. Cards are translucent glass with a sheen from the top, a light top rim and a soft shadow under them.
+
+![Depth theme: clock, media and PC stats](screenshots/depth-theme-home.png)
+
+- **Two layers:** the cards you look at most (Now playing, Clock, Sessions, Calendar, Agenda and GitHub) sit a layer
+  nearer than the rest. They are a little brighter and have a deeper shadow.
+- **Moving between pages:** while you swipe, the page you leave steps back and the next one comes forward. Once the
+  pages are still, nothing is scaled. With **Reduce motion** on the phone, or with e-ink, the pages don't move.
+- **Glass without live blur:** as with the **Glass** appearance, cards don't blur what is behind them, which keeps
+  swipes smooth on small phones. Only overlays that open over a still panel blur: the permission prompt, the page
+  overview and the sheets.
+- **Keys, process rows and AI quota cards** get the glass too, and keys keep a hint of their own colour. Metric colours
+  and a session waiting for you (red) keep their meaning.
+- **Page dots** sit in a small glass capsule, and the page grid leaves 32px under the cards for it. **Page edge
+  padding** in Appearance still wins.
+
+A radius, border or shadow chosen in Appearance still wins over the theme. With the shadow switched off, a card keeps
+its rim so that it doesn't lose its edge. Widgets with their own surface (Flat, Content only, Glass) keep it. With
+**Disable shadows** on (Settings › Display), cards get a hairline instead of the rim. With **E-ink screen** on, the
+glass, sheen and shadows are replaced by a solid card with a plain border.
+
+| Gauges and shortcut keys | System |
+|---|---|
+| ![Gauges and shortcut keys in the Depth theme](screenshots/depth-theme-dashboard.png) | ![CPU, GPU, memory and network charts in the Depth theme](screenshots/depth-theme-system.png) |
+| **Permission prompt** | |
+| ![A Claude Code permission prompt in the Depth theme](screenshots/depth-theme-approval.png) | |
+
+The screenshots use the web demo's sample data.
+
 ## Wallpaper
 
 **Settings › Display › Wallpaper** puts a picture of your own (JPEG, PNG or WEBP, up to 4 MB) behind every page.
