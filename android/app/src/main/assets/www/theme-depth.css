@@ -1,8 +1,7 @@
 /* Depth theme (Settings › Display › Theme): the panel as frosted layers floating over a softly lit room. The room is a
-   near-black base lit by the accent, or by the album that is playing (--ambient). Cards are translucent glass with a
+   near-black base lit by the accent, or by the album that is playing (--ambient). Cards are smoked glass with a
    light top rim and a soft shadow under them; the cards you look at most (media, clock, sessions, calendar, GitHub)
-   sit a layer nearer, brighter and with a deeper shadow. Moving between pages, the page you leave steps back and the
-   next comes forward (theme-depth.js).
+   sit a layer nearer, with a deeper shadow. While you swipe, the pages in view step back (theme-depth.js).
    Like the Glass appearance, cards have no live backdrop blur: on a Helio P35 a page swipe took 93 ms a frame with it
    (appearance.css). Only overlays that open over a still panel (the permission prompt, the page overview, sheets)
    blur what is behind them.
@@ -12,21 +11,23 @@
 
 html[data-theme="depth"] {
   --bg: #0c0e11;
-  --card-rgb: 46, 50, 58;
-  --card-alpha: .46;
-  --card-hi: rgba(72, 77, 88, .56);
+  /* the faces are dark enough, and the room's light weak enough, that --muted text keeps 4.5:1 on a card where the
+     light is brightest, even with a white accent (album colours are capped at 220 a channel by averageColor) */
+  --card-rgb: 24, 26, 31;
+  --card-alpha: .78;
+  --card-hi: rgba(44, 47, 55, .84);
   --line: rgba(255, 255, 255, .08);
   --text: #f2f3f5;
   --muted: #a9adb3;
   --dim: #7a7e85;
   /* the glass: a sheen down from the top, a bright top rim, a faint rim all round, and two depths of shadow */
-  --dp-near-rgb: 58, 62, 71;
-  --dp-near-alpha: .52;
+  --dp-near-rgb: 30, 33, 39;
+  --dp-near-alpha: .8;
   --dp-sheen: rgba(255, 255, 255, .075);
   --dp-rim-top: rgba(255, 255, 255, .22);
   --dp-rim: rgba(255, 255, 255, .055);
   --dp-fill: rgba(255, 255, 255, .07);
-  --dp-chip: rgba(60, 64, 73, .86);
+  --dp-chip: rgba(36, 39, 46, .9);
   --dp-window: rgba(40, 43, 50, .8);
   --dp-sh-far: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 18px -10px rgba(0, 0, 0, .45);
   --dp-sh-near: 0 1px 1px rgba(0, 0, 0, .18), 0 12px 26px -12px rgba(0, 0, 0, .55), 0 30px 60px -30px rgba(0, 0, 0, .6);
@@ -36,8 +37,8 @@ html[data-theme="depth"] {
 /* ---------- the room ---------- */
 html[data-theme="depth"] body::before {
   background:
-    radial-gradient(55% 70% at 82% 16%, rgba(var(--ambient), .34), transparent 72%),
-    radial-gradient(48% 62% at 10% 96%, rgba(var(--ambient), .2), transparent 70%),
+    radial-gradient(55% 70% at 82% 16%, rgba(var(--ambient), .26), transparent 72%),
+    radial-gradient(48% 62% at 10% 96%, rgba(var(--ambient), .16), transparent 70%),
     radial-gradient(70% 60% at 46% 48%, rgba(255, 255, 255, .035), transparent 76%),
     var(--bg);
 }
@@ -90,9 +91,10 @@ html[data-theme="depth"] .q-card {
 html[data-theme="depth"] .q-card { border-radius: 22px; }
 html[data-theme="depth"] .proc { border-radius: 14px; }
 html[data-theme="depth"] .proc:active { background: var(--card-hi); }
-html[data-theme="depth"] .w[data-widget-shadow="false"] .key,
-html[data-theme="depth"] .w[data-widget-shadow="false"] .proc,
-html[data-theme="depth"] .w[data-widget-shadow="false"] .q-card { box-shadow: var(--dp-glass); }
+/* shadow off: the rim stays, except on the Glass surface, whose shadow off clears it too (appearance.css) */
+html[data-theme="depth"] .w[data-widget-shadow="false"]:not([data-widget-surface="glass"]) .key,
+html[data-theme="depth"] .w[data-widget-shadow="false"]:not([data-widget-surface="glass"]) .proc,
+html[data-theme="depth"] .w[data-widget-shadow="false"]:not([data-widget-surface="glass"]) .q-card { box-shadow: var(--dp-glass); }
 
 /* ---------- type: tighter numbers, quieter labels; each reading keeps its colour in a dot by its name ---------- */
 html[data-theme="depth"] .clock { font-weight: 600; letter-spacing: -.035em; }

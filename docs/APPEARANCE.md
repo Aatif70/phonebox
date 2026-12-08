@@ -121,14 +121,18 @@ The screenshots use the web demo's sample data.
 
 **Settings › Display › Theme › Depth** turns the panel into frosted layers floating over a softly lit room. The room is
 near black (`#0c0e11`), lit by the accent colour or, with **Tint the background with the album art** on, by the album
-that is playing. Cards are translucent glass with a sheen from the top, a light top rim and a soft shadow under them.
+that is playing. Cards are smoked glass with a sheen from the top, a light top rim and a soft shadow under them. The
+light stays soft and the cards dark enough that grey text keeps a contrast of at least 4.5:1, even under a white
+accent.
 
 ![Depth theme: clock, media and PC stats](screenshots/depth-theme-home.png)
 
 - **Two layers:** the cards you look at most (Now playing, Clock, Sessions, Calendar, Agenda and GitHub) sit a layer
-  nearer than the rest. They are a little brighter and have a deeper shadow.
-- **Moving between pages:** while you swipe, the page you leave steps back and the next one comes forward. Once the
-  pages are still, nothing is scaled. With **Reduce motion** on the phone, or with e-ink, the pages don't move.
+  nearer than the rest. They are a little lighter and have a deeper shadow.
+- **Moving between pages:** while you swipe, the page you leave steps back and the next one comes forward. Only the
+  pages in view move: pages out of sight, and every page once the pager has settled, keep their real size, and a
+  rotation or a new layout doesn't move anything. With **Reduce motion** on the phone, or with e-ink, the pages don't
+  move.
 - **Glass without live blur:** as with the **Glass** appearance, cards don't blur what is behind them, which keeps
   swipes smooth on small phones. Only overlays that open over a still panel blur: the permission prompt, the page
   overview and the sheets.

@@ -22,26 +22,32 @@ function frame() {
   const w = pager.clientWidth || 1, x = pager.scrollLeft;
   const still = (reduce && reduce.matches) || document.body.classList.contains('e-ink');
   for (const [page, grid] of grids()) {
-    // 0 for the page on screen, 1 for a page a whole screen away; eased, so the step back is quick at first. Once the
-    // pages are still, the ones out of sight are not scaled either: widgets that measure themselves (charts, fitted
-    // text) on a page that is not on screen must read its real size.
+    // 0 for the page on screen, 1 for a page a whole screen away; eased, so the step back is quick at first. Only a
+    // page partly in view is scaled, so one out of sight (a new page whose widgets measure themselves, say) always
+    // has its real size. A page stays scaled while the finger rests mid-swipe; once the pager snaps, none is in part.
     const a = Math.min(1, Math.abs((page.offsetLeft - x) / w));
-    const t = still || a < 0.002 || (!moving && a > 0.998) ? '' : `scale(${(1 - 0.065 * a * (2 - a)).toFixed(4)})`;
+    const t = still || a < 0.002 || a > 0.998 ? '' : `scale(${(1 - 0.065 * a * (2 - a)).toFixed(4)})`;
     if (grid.style.transform !== t) grid.style.transform = t;
     const hint = moving && a < 1 ? 'transform' : '';
     if (grid.style.willChange !== hint) grid.style.willChange = hint;
   }
 }
 
+function update() {
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+
+// a swipe: the pages follow the finger, on layers of their own while they move
 function onScroll() {
   moving = true;
   clearTimeout(idle);
   // the will-change hints go once the pages are still, so the cards are not kept on layers of their own
-  idle = setTimeout(() => { moving = false; if (!raf) raf = requestAnimationFrame(frame); }, 180);
-  if (!raf) raf = requestAnimationFrame(frame);
+  idle = setTimeout(() => { moving = false; update(); }, 180);
+  update();
 }
 
-const observer = window.MutationObserver ? new MutationObserver(onScroll) : null;
+// pages rebuilt with a new layout, a resize or the theme turned on are not a swipe: the pages are only measured again
+const observer = window.MutationObserver ? new MutationObserver(update) : null;
 
 export function depthMotion(on) {
   if (on === (pager !== null)) return;
@@ -49,13 +55,13 @@ export function depthMotion(on) {
     pager = document.getElementById('pager');
     if (!pager) return;
     pager.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    if (observer) observer.observe(pager, { childList: true }); // pages rebuilt with a new layout
-    onScroll();
+    window.addEventListener('resize', update);
+    if (observer) observer.observe(pager, { childList: true });
+    update();
     return;
   }
   pager.removeEventListener('scroll', onScroll);
-  window.removeEventListener('resize', onScroll);
+  window.removeEventListener('resize', update);
   if (observer) observer.disconnect();
   clearTimeout(idle);
   if (raf) cancelAnimationFrame(raf);
